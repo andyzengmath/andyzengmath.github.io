@@ -30,9 +30,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "nav-repositories",
-          title: "repositories",
-          description: "Andy Zeng’s GitHub projects in AI tooling, mathematical research, and distributed computing.",
+        },{id: "nav-code",
+          title: "code",
+          description: "Open-source tools for AI agents and mathematical research by Andy Zeng.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/repositories/";
@@ -72,8 +72,8 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/blog/";
               },
-            },{id: "dropdown-repositories",
-              title: "repositories",
+            },{id: "dropdown-code",
+              title: "code",
               description: "",
               section: "Dropdown",
               handler: () => {
