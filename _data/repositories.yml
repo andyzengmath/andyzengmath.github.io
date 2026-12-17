@@ -1,29 +1,46 @@
-github_users:
-  - torvalds
-  - alshedivat
+github_username: andyzengmath
 
-repo_description_lines_max: 2
+categories:
+  - title: Copilot & Azure OpenAI
+    repos:
+      - name: m365-copilot-api
+        description: A terminal client for Microsoft 365 Copilot inspired by gemini-api-cli. It can review code and create Office files.
+      - name: m365-copilot-proxy
+        description: Connects OpenAI-compatible apps to Microsoft 365 Copilot with tool calling.
+      - name: claude-code-on-copilot
+        description: Runs Claude Code through your GitHub Copilot subscription using a local proxy.
+      - name: copilot-api
+        description: Routes requests to GitHub Copilot, Codex, and other providers through one local API.
+      - name: codex-aoai
+        description: Lets you switch between Azure OpenAI deployments in the Codex model picker.
+      - name: aoai-chat
+        description: A chat app for Azure OpenAI with LaTeX support and Markdown transcripts.
 
-github_repos:
-  - andyzengmath/m365-copilot-proxy
-  - andyzengmath/codex-aoai
-  - andyzengmath/copilot-api
-  - andyzengmath/deep-think
-  - andyzengmath/claude-code-copilot
-  - andyzengmath/aoai-chat
-  - andyzengmath/proof-search
-  - andyzengmath/soliton
-  - andyzengmath/quantum-loop
-  - andyzengmath/oh-my-copilot
-  - andyzengmath/mini-Hadoop
-  - andyzengmath/Quiver-Math-Research-Agent
-  - andyzengmath/Quiver
-  - andyzengmath/homotopy-and-k-theory
-  - andyzengmath/copilot-plugin-cc
-  - alshedivat/al-folio
-  - jekyll/jekyll
-  - twbs/bootstrap
-  - jquery/jquery
-  - FortAwesome/Font-Awesome
-  - mathjax/MathJax
-  - jpswalsh/academicons
+  - title: Coding workflows
+    repos:
+      - name: copilot-plugin-cc
+        description: Sends tasks and code reviews from Claude Code to GitHub Copilot CLI.
+      - name: oh-my-copilot
+        description: Coordinates parallel agents in GitHub Copilot CLI and saves their progress.
+      - name: quantum-loop
+        description: Guides Claude Code through planning, implementing, and testing a feature.
+      - name: soliton
+        description: Runs parallel agents in Claude Code or Cursor to review pull requests.
+
+  - title: Mathematics
+    repos:
+      - name: Quiver
+        description: An infinite canvas for linking definitions, theorems, and proofs.
+      - name: Quiver-Math-Research-Agent
+        description: A VS Code extension for finding papers and drafting proofs in LaTeX.
+      - name: proof-search
+        description: Maps proof strategies in a graph and picks the next subgoal to explore.
+      - name: deep-think
+        description: Helps a research agent check a proof step or find a counterexample, saving sources and open questions between sessions.
+      - name: homotopy-and-k-theory
+        description: Fall 2018 seminar readings on homotopy theory and algebraic K-theory.
+
+  - title: Distributed systems
+    repos:
+      - name: mini-Hadoop
+        description: A Go implementation of Hadoop’s distributed file system, scheduler, and MapReduce.

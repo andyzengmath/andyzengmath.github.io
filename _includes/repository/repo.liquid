@@ -1,44 +1,6 @@
-{% assign repo_url = include.repository | split: '/' %}
-{% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
-{% else %}
-  {% assign show_owner = true %}
-{% endif %}
-
-{% assign lang = site.lang | split: '-' | first %}
-
-{% case lang %}
-  {% when 'pt' %}
-    {% assign lang = site.lang %}
-
-  {% when 'zh' %}
-    {% assign lang_last = site.lang | split: '-' | last %}
-    {% case lang_last %}
-      {% when 'cn', 'sg', 'my', 'hans' %}
-        {% assign lang = 'cn' %}
-      {% when 'tw', 'hk', 'mo', 'hant' %}
-        {% assign lang = 'zh-tw' %}
-    {% endcase %}
-
-    {% comment %} Add a new language using when... if needed {% endcomment %}
-    {% comment %} If you still encounter language-display issues, check the available locale codes in github-readme-stats (different from ISO-639 standard used in your website) {% endcomment %}
-    {% comment %} https://github.com/anuraghazra/github-readme-stats?tab=readme-ov-file#available-locales {% endcomment %}
-{% endcase %}
-
-{% if site.data.repositories.repo_description_lines_max %}
-  {% assign max_lines = site.data.repositories.repo_description_lines_max %}
-{% else %}
-  {% assign max_lines = 2 %}
-{% endif %}
-
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <div class="github-repo-card">
-      <h5><i class="fa-brands fa-github"></i> {{ include.repository }}</h5>
-      <div class="repo-badges">
-        <img src="https://img.shields.io/github/stars/{{ include.repository }}?style=social" alt="stars">
-        <img src="https://img.shields.io/github/forks/{{ include.repository }}?style=social" alt="forks">
-      </div>
-    </div>
-  </a>
+<div class="repository-entry">
+  <dt>
+    <a href="{{ include.profile }}/{{ include.repository.name }}">{{ include.repository.name | escape }}</a>
+  </dt>
+  <dd>{{ include.repository.description | escape }}</dd>
 </div>
