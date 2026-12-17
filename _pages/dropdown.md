@@ -10,6 +10,6 @@ children:
   - title: divider
   - title: blog
     permalink: /blog/
-  - title: repositories
+  - title: code
     permalink: /repositories/
 ---

@@ -1,46 +1,166 @@
 github_username: andyzengmath
 
+# Card badges and filter chips, in display order. Icons are Tabler outline names;
+# filter: false keeps a kind on its cards but out of the filter chips.
+kinds:
+  - id: skill
+    label: Agent skill
+    plural: Agent skills
+    icon: brain
+  - id: plugin
+    label: Plugin
+    plural: Plugins
+    icon: plug
+  - id: vscode
+    label: VS Code extension
+    plural: VS Code
+    icon: brand-vscode
+  - id: webapp
+    label: Web app
+    plural: Web apps
+    icon: app-window
+  - id: cli
+    label: CLI
+    plural: CLIs
+    icon: terminal-2
+  - id: proxy
+    label: Proxy
+    plural: Proxies
+    icon: arrows-exchange
+  - id: framework
+    label: Framework
+    plural: Frameworks
+    icon: server-2
+    filter: false
+  - id: notes
+    label: Notes
+    plural: Notes
+    icon: notebook
+    filter: false
+
+# language, stars, pushed and upstream.stars are a snapshot (2026-12-17).
+# The page refreshes them from the GitHub API when it can.
 categories:
-  - title: Copilot & Azure OpenAI
+  - title: gateways
+    caption: Copilot and Azure OpenAI, wired into the tools you already use.
     repos:
-      - name: m365-copilot-api
-        description: A terminal client for Microsoft 365 Copilot inspired by gemini-api-cli. It can review code and create Office files.
-      - name: m365-copilot-proxy
-        description: Connects OpenAI-compatible apps to Microsoft 365 Copilot with tool calling.
-      - name: claude-code-on-copilot
-        description: Runs Claude Code through your GitHub Copilot subscription using a local proxy.
       - name: copilot-api
+        kinds: [proxy]
+        label: API gateway
         description: Routes requests to GitHub Copilot, Codex, and other providers through one local API.
+        language: TypeScript
+        pushed: 2026-12-16
+        upstream:
+          repo: caozhiyuan/copilot-api
+          stars: 1160
+      - name: m365-copilot-proxy
+        kinds: [proxy]
+        label: OpenAI-compatible proxy
+        description: Connects OpenAI-compatible apps to Microsoft 365 Copilot with tool calling.
+        language: TypeScript
+        pushed: 2026-12-16
+        upstream:
+          repo: cramt/m365-copilot-proxy
+          stars: 225
+      - name: m365-copilot-api
+        kinds: [cli, skill]
+        label: CLI
+        description: A terminal client for Microsoft 365 Copilot inspired by gemini-api-cli. It can review code and create Office files.
+        language: TypeScript
+        pushed: 2026-12-16
+      - name: claude-code-on-copilot
+        kinds: [proxy]
+        label: Proxy for Claude Code
+        description: Runs Claude Code through your GitHub Copilot subscription using a local proxy.
+        language: JavaScript
+        stars: 5
+        pushed: 2026-12-15
       - name: codex-aoai
+        kinds: [proxy]
+        label: Router for Codex
         description: Lets you switch between Azure OpenAI deployments in the Codex model picker.
+        language: Python
+        pushed: 2026-11-17
       - name: aoai-chat
+        kinds: [webapp]
+        label: Web app
         description: A chat app for Azure OpenAI with LaTeX support and Markdown transcripts.
+        language: Python
+        pushed: 2026-09-30
 
-  - title: Coding workflows
+  - title: agents
+    caption: Plugins that plan, run, and review work across coding agents.
     repos:
-      - name: copilot-plugin-cc
-        description: Sends tasks and code reviews from Claude Code to GitHub Copilot CLI.
-      - name: oh-my-copilot
-        description: Coordinates parallel agents in GitHub Copilot CLI and saves their progress.
       - name: quantum-loop
+        kinds: [plugin, skill]
+        label: Claude Code plugin
         description: Guides Claude Code through planning, implementing, and testing a feature.
+        language: Shell
+        stars: 24
+        pushed: 2026-12-16
+      - name: copilot-plugin-cc
+        kinds: [plugin]
+        label: Claude Code plugin
+        description: Sends tasks and code reviews from Claude Code to GitHub Copilot CLI.
+        language: JavaScript
+        pushed: 2026-12-16
       - name: soliton
+        kinds: [plugin]
+        label: Claude Code & Cursor plugin
         description: Runs parallel agents in Claude Code or Cursor to review pull requests.
+        language: Python
+        stars: 1
+        pushed: 2026-06-28
+      - name: oh-my-copilot
+        kinds: [plugin]
+        label: Copilot CLI plugin
+        description: Coordinates parallel agents in GitHub Copilot CLI and saves their progress.
+        language: TypeScript
+        pushed: 2026-05-07
 
-  - title: Mathematics
+  - title: math
+    caption: AI for mathematical research, from agent skills to an infinite canvas.
     repos:
-      - name: Quiver
-        description: An infinite canvas for linking definitions, theorems, and proofs.
-      - name: Quiver-Math-Research-Agent
-        description: A VS Code extension for finding papers and drafting proofs in LaTeX.
-      - name: proof-search
-        description: Maps proof strategies in a graph and picks the next subgoal to explore.
       - name: deep-think
+        kinds: [skill]
+        label: Agent skill
         description: Helps a research agent check a proof step or find a counterexample, saving sources and open questions between sessions.
+        language: Python
+        pushed: 2026-12-17
+      - name: proof-search
+        kinds: [skill]
+        label: Agent skill
+        description: Maps proof strategies in a graph and picks the next subgoal to explore.
+        language: Python
+        pushed: 2026-12-17
+      - name: Quiver-Math-Research-Agent
+        kinds: [vscode]
+        label: VS Code extension
+        description: A VS Code extension for finding papers and drafting proofs in LaTeX.
+        language: TypeScript
+        pushed: 2026-12-16
+        link:
+          label: Marketplace
+          url: https://marketplace.visualstudio.com/items?itemName=Quiver-Math.quiver-math-research-agent
+      - name: Quiver
+        kinds: [webapp]
+        label: Web app
+        description: An infinite canvas for linking definitions, theorems, and proofs.
+        language: TypeScript
+        pushed: 2026-01-09
       - name: homotopy-and-k-theory
+        kinds: [notes]
+        label: Seminar notes
         description: Fall 2018 seminar readings on homotopy theory and algebraic K-theory.
+        language: Jupyter Notebook
+        pushed: 2022-08-15
 
-  - title: Distributed systems
+  - title: systems
+    caption: Distributed systems, rebuilt in Go.
     repos:
       - name: mini-Hadoop
-        description: A Go implementation of Hadoop’s distributed file system, scheduler, and MapReduce.
+        kinds: [framework]
+        label: Go framework
+        description: A Go implementation of Hadoop's distributed file system, scheduler, and MapReduce.
+        language: Go
+        pushed: 2026-04-23

@@ -1,6 +1,98 @@
-<div class="repository-entry">
-  <dt>
-    <a href="{{ include.profile }}/{{ include.repository.name }}">{{ include.repository.name | escape }}</a>
-  </dt>
-  <dd>{{ include.repository.description | escape }}</dd>
-</div>
+{% assign repo = include.repository %}
+{% assign stars = repo.stars | default: 0 %}
+{% assign pushed = repo.pushed | date: '%s' | plus: 0 %}
+{% assign age = include.now | minus: pushed %}
+{% if age <= 2592000 %}{% assign is_active = true %}{% else %}{% assign is_active = false %}{% endif %}
+{% case repo.language %}
+  {% when 'TypeScript' -%}
+    {%- assign lang_color = '#3178c6' %}
+  {% when 'JavaScript' -%}
+    {%- assign lang_color = '#f1e05a' %}
+  {% when 'Python' -%}
+    {%- assign lang_color = '#3572a5' %}
+  {% when 'Go' -%}
+    {%- assign lang_color = '#00add8' %}
+  {% when 'Shell' -%}
+    {%- assign lang_color = '#89e051' %}
+  {% when 'Jupyter Notebook' -%}
+    {%- assign lang_color = '#da5b0b' %}
+  {% else -%}
+    {%- assign lang_color = '#8b949e' %}
+{% endcase %}
+<li
+  class="code-card"
+  data-repo="{{ repo.name }}"
+  data-kinds="{{ repo.kinds | join: ' ' }}"
+  data-active="{{ is_active }}"
+  {% if repo.upstream %}
+    data-upstream="{{ repo.upstream.repo }}"
+  {% endif %}
+>
+  <div class="code-card-top">
+    <span class="code-badges">
+      {% for kind_id in repo.kinds %}
+        {% assign kind = include.kinds | where: 'id', kind_id | first %}
+        <span class="code-badge"
+          ><i class="ti ti-{{ kind.icon }}" aria-hidden="true"></i>
+          {%- if forloop.first and repo.label %}{{ repo.label | escape }}{% else %}{{ kind.label }}{% endif -%}
+        </span>
+      {% endfor %}
+    </span>
+    <span
+      class="code-live"
+      data-live
+      {% unless is_active %}
+        hidden
+      {% endunless %}
+      ><span class="code-dot" aria-hidden="true"></span>active</span
+    >
+  </div>
+  <h3 class="code-name">
+    <a href="{{ include.profile }}/{{ repo.name }}">{{ repo.name | escape }}</a>
+  </h3>
+  <p class="code-desc">{{ repo.description | escape }}</p>
+  {% if repo.upstream %}
+    {% assign up = repo.upstream.stars | default: 0 %}
+    {% if up >= 1000 %}
+      {% assign tenths = up | divided_by: 100.0 | round %}
+      {% assign whole = tenths | divided_by: 10 %}
+      {% assign decimal = tenths | modulo: 10 %}
+      {% if decimal == 0 %}
+        {% capture up_label %}{{ whole }}k{% endcapture %}
+      {% else %}
+        {% capture up_label %}{{ whole }}.{{ decimal }}k{% endcapture %}
+      {% endif %}
+    {% else %}
+      {% capture up_label %}{{ up }}{% endcapture %}
+    {% endif %}
+    <a class="code-fork" href="https://github.com/{{ repo.upstream.repo }}">
+      <i class="ti ti-git-fork" aria-hidden="true"></i
+      ><span
+        >fork of <span class="code-fork-name">{{ repo.upstream.repo }}</span></span
+      >
+      <span class="code-star"
+        ><i class="ti ti-star" aria-hidden="true"></i><span data-upstream-stars>{{ up_label | strip }}</span><span class="sr-only"> stars</span></span
+      >
+    </a>
+  {% endif %}
+  <p class="code-meta">
+    <span class="code-lang"><span class="code-lang-dot" style="--lang: {{ lang_color }}" aria-hidden="true"></span>{{ repo.language }}</span>
+    <span
+      class="code-star"
+      data-stars-wrap
+      {% unless stars > 0 %}
+        hidden
+      {% endunless %}
+      ><i class="ti ti-star" aria-hidden="true"></i><span data-stars>{{ stars }}</span><span class="sr-only"> stars</span></span
+    >
+    <span
+      >updated <time datetime="{{ repo.pushed | date: '%Y-%m-%d' }}" data-pushed>{{ repo.pushed | date: '%b %-d, %Y' }}</time></span
+    >
+    {% if repo.link %}
+      <a class="code-extra" href="{{ repo.link.url }}">
+        {{- repo.link.label | escape -}}
+        <i class="ti ti-external-link" aria-hidden="true"></i
+      ></a>
+    {% endif %}
+  </p>
+</li>
