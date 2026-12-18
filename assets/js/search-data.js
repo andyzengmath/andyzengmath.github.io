@@ -79,7 +79,51 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-waterbert-turning-water-treatment-literature-into-structured-evidence",
+            },{id: "post-from-terminal-to-powerpoint-with-m365-copilot-api",
+        
+          title: "From terminal to PowerPoint with m365-copilot-api",
+        
+        description: "Follow one Microsoft 365 Copilot task from the terminal through Cowork, OneDrive, and a local PowerPoint file.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/m365-copilot-api/";
+          
+        },
+      },{id: "post-how-claude-code-talks-to-github-copilot",
+        
+          title: "How Claude Code talks to GitHub Copilot",
+        
+        description: "How the local proxy streams a model reply back to Claude Code, and what November’s measurements tell us about the time a turn takes.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/claude-code-on-copilot/";
+          
+        },
+      },{id: "post-how-proof-search-chooses-the-next-lemma",
+        
+          title: "How Proof Search chooses the next lemma",
+        
+        description: "A worked example in functional analysis shows how a proof graph keeps track of alternative routes, a missing bound, and the precise role of completeness.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/proof-search/";
+          
+        },
+      },{id: "post-how-deep-think-audits-a-proof-that-almost-works",
+        
+          title: "How Deep Think audits a proof that almost works",
+        
+        description: "A moving peak exposes a gap in a compactness argument. Deep Think keeps the original proof, the counterexample, and the next question together.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/deep-think/";
+          
+        },
+      },{id: "post-waterbert-turning-water-treatment-literature-into-structured-evidence",
         
           title: "WaterBERT: turning water-treatment literature into structured evidence",
         
@@ -438,8 +482,20 @@ ninja.data = [{
           section: "News",},{id: "news-launched-the-quiver-math-research-agent-vs-code-extension-your-ai-powered-research-assistant-brings-branching-dialogues-rag-knowledge-retrieval-across-arxiv-nlab-wikipedia-and-paper-writing-directly-into-your-ide-use-the-math-chat-participant-for-quick-queries-or-the-research-studio-panel-for-deep-multi-agent-exploration-with-specialized-math-personas-algebraist-logician-topologist-etc",
           title: '🚀 Launched the Quiver Math Research Agent VS Code extension! Your AI-powered research...',
           description: "",
+          section: "News",},{id: "news-launched-deep-think-a-research-skill-that-saves-the-sources-argument-and-open-questions-for-each-proof-attempt-walk-through-a-proof-audit",
+          title: 'Launched Deep Think, a research skill that saves the sources, argument, and open...',
+          description: "",
+          section: "News",},{id: "news-launched-proof-search-a-skill-that-tracks-competing-proof-strategies-and-helps-choose-the-next-lemma-to-tackle-explore-a-proof-graph",
+          title: 'Launched Proof Search, a skill that tracks competing proof strategies and helps choose...',
+          description: "",
           section: "News",},{id: "news-our-new-waterbert-preprint-is-on-arxiv-domain-adapted-language-models-for-water-treatment-literature-mining-with-knowledge-enhanced-retrieval-through-waterkers-read-the-blog-post-or-visit-the-project-page",
           title: 'Our new WaterBERT preprint is on arXiv: domain-adapted language models for water-treatment literature...',
+          description: "",
+          section: "News",},{id: "news-launched-claude-code-on-copilot-as-an-independent-project-its-local-proxy-connects-claude-code-to-github-copilot-follow-a-request-through-the-proxy",
+          title: 'Launched Claude Code on Copilot as an independent project. Its local proxy connects...',
+          description: "",
+          section: "News",},{id: "news-launched-m365-copilot-api-a-command-line-client-for-microsoft-365-copilot-that-can-review-code-and-create-office-files-see-how-a-prompt-becomes-a-powerpoint-slide",
+          title: 'Launched m365-copilot-api, a command-line client for Microsoft 365 Copilot that can review code...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
