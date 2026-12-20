@@ -38,11 +38,25 @@ A study of homotopy-theoretic generalizations of complex structures on manifolds
 
 ### Nonflatness of Smooth Submersions in Target Dimension at Least Three
 
-**In Preparation**
+**arXiv 2026**
 
 _Andy Zeng_
 
-Algebraic nonflatness phenomena for smooth submersions with target dimension at least three.
+For a smooth submersion with nonempty source, target dimension at least three and positive fiber dimension, pullback on smooth function rings is nonflat both globally and on germs.
+
+<a href="https://arxiv.org/abs/2612.02522" class="btn btn-sm btn-outline-primary">arXiv</a>
+
+---
+
+### Nonflatness of the Planar Coordinate Projection
+
+**Submitted to arXiv**
+
+_Andy Zeng_
+
+A two-generated ideal detects nonflatness for the coordinate projection from three-dimensional space onto the plane.
+
+<a href="{% link assets/pdf/manuscripts/planar-projection.pdf %}" class="btn btn-sm btn-outline-primary">PDF</a>
 
 ---
 

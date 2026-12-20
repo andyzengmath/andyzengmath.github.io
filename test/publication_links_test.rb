@@ -17,10 +17,20 @@ class PublicationLinksTest < Minitest::Test
       'zeng2025tamingsqlcomplexityllmbased' => '2506.09359',
       'Zeng2026affinerh' => '2611.09978',
       'Zeng2026submersionnonflatness' => '2612.02522',
+      'gu2026wastewater' => '2612.21545',
       'Zeng2026geometricgroupoids' => '2609.28220'
     }.each do |key, identifier|
       assert_link render_entry(key), "https://arxiv.org/abs/#{identifier}", 'arXiv'
     end
+  end
+
+  def test_submitted_manuscript_keeps_its_pdf_without_an_arxiv_identifier
+    layout = File.read(File.expand_path('../_layouts/manuscript.liquid', __dir__))
+    fields = @catalog['Zeng2026planarprojection'].fields.transform_keys(&:to_s).transform_values(&:to_s)
+    html = Nokogiri::HTML.fragment(Liquid::Template.parse(layout).render!('entry' => fields))
+    assert_includes html.text, 'Submitted to arXiv'
+    assert_link html, '/assets/pdf/manuscripts/planar-projection.pdf', 'PDF'
+    assert_empty html.css('a[href*="arxiv.org"]')
   end
 
   def test_working_manuscripts_have_distinct_local_pdfs_and_no_conflicting_status

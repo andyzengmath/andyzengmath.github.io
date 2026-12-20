@@ -13,6 +13,18 @@ Research exploring language models for natural language processing, with a focus
 
 ## Publications
 
+### From mechanistic simulation to agentic operational intelligence for adaptive and sustainable wastewater treatment
+
+**arXiv 2026**
+
+_Senyuan Gu, Ruihong Qiu, Mudi Zhai, Jiaying Li, Qixiang Zhu, Qingyun Zeng, Jaswinder Manjeet Singh, Ziping Wu, Bing-Jie Ni, T. David Waite, Haoran Duan_
+
+Specialized agents build digital twins of wastewater treatment plants, diagnose disturbances and compare control strategies under human oversight.
+
+<a href="https://arxiv.org/abs/2612.21545" class="btn btn-sm btn-outline-primary">arXiv</a>
+
+---
+
 ### Domain-Adaptive Pretraining Enhances Water Treatment Semantic Representation for Large-Scale Structured Literature Mining
 
 **arXiv 2026; submitted to Environmental Science & Technology (ES&T)**

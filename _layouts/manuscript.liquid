@@ -13,6 +13,9 @@
       {%- endif -%}
     </time>
     <span>{{ entry.pagetotal }} pages</span>
+    {% if entry.note %}
+      <strong>{{ entry.note | escape }}</strong>
+    {% endif %}
   </div>
   <a class="manuscript-pdf" href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" aria-label="PDF: {{ entry.title | strip_html | escape }}"
     >PDF</a

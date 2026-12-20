@@ -61,11 +61,13 @@ Homotopy invariance, smooth coefficient integration, and Maurer-Cartan descent f
 
 ### Coefficient Riemann-Hilbert for an Affine Singular Foliation
 
-**In Preparation**
+**arXiv 2026**
 
 _Andy Zeng_
 
 Coefficient integration and a Riemann-Hilbert comparison for an affine singular-foliation model, distinct from the regular-foliation correspondence above.
+
+<a href="https://arxiv.org/abs/2611.09978" class="btn btn-sm btn-outline-primary">arXiv</a>
 
 ---
 

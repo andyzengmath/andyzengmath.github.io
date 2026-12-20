@@ -50,7 +50,7 @@ scholar:
 
 <section class="research-subject manuscripts" aria-labelledby="working-manuscripts">
   <h2 id="working-manuscripts">Working manuscripts <span>(pre-arXiv)</span></h2>
-  <p>These drafts are not yet on arXiv. If you cite one, please include the version date shown below.</p>
+  <p>These drafts are not yet publicly available on arXiv. If you cite one, please include the version date shown below.</p>
   {% bibliography --query @*[research_area=working-manuscripts] --group_by subject --group_order ascending --template manuscript %}
 </section>
 {% endcapture %}
