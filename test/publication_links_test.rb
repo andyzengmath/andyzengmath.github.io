@@ -24,6 +24,14 @@ class PublicationLinksTest < Minitest::Test
     end
   end
 
+  def test_hexagon_preprint_uses_the_versioned_record_and_pdf
+    links = render_entry('Zeng2026rotationcommutator')
+    assert_link links, 'https://hexagonmath.org/2612.04966v1', 'Hexagon'
+    assert_link links, 'https://hexagonmath.org/pdf/2612.04966v1', 'PDF'
+    assert_link links, '/blog/2026/rotation-commutator/', 'Blog'
+    assert_empty links.css('a[href*="arxiv.org"]')
+  end
+
   def test_submitted_manuscript_keeps_its_pdf_without_an_arxiv_identifier
     layout = File.read(File.expand_path('../_layouts/manuscript.liquid', __dir__))
     fields = @catalog['Zeng2026planarprojection'].fields.transform_keys(&:to_s).transform_values(&:to_s)
