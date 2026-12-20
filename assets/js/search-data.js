@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-research",
           title: "Research",
-          description: "Papers and works in progress, organized by subject and then by year.",
+          description: "Publications, preprints and working manuscripts, organized by subject.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
