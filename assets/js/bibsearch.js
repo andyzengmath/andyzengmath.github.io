@@ -1,8 +1,9 @@
-import { highlightSearchTerm } from "./highlight-search-term.js";
+import { highlightSearchTerm, normalizeSearchText } from "./highlight-search-term.js?v=2";
 
 document.addEventListener("DOMContentLoaded", function () {
   // actual bibsearch logic
-  const filterItems = (searchTerm) => {
+  const filterItems = (query) => {
+    const searchTerm = normalizeSearchText(query);
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
 
     // highlight-search-term
@@ -16,9 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     } else {
       // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
+      document.querySelectorAll(".bibliography > li").forEach((element) => {
+        if (!normalizeSearchText(element.textContent).includes(searchTerm)) {
           element.classList.add("unloaded");
         }
       });
@@ -55,10 +55,11 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const updateInputField = () => {
+    clearTimeout(timeoutId);
     const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
     const anchor = document.getElementById(hashValue);
     const isPublicationAnchor = anchor && anchor.closest(".publications");
-    const searchTerm = isPublicationAnchor ? "" : hashValue.toLowerCase();
+    const searchTerm = isPublicationAnchor ? "" : hashValue;
     document.getElementById("bibsearch").value = searchTerm;
     filterItems(searchTerm);
     if (isPublicationAnchor) {
@@ -70,8 +71,11 @@ document.addEventListener("DOMContentLoaded", function () {
   let timeoutId;
   document.getElementById("bibsearch").addEventListener("input", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+    timeoutId = setTimeout(filterItems, 300, this.value);
+  });
+
+  document.querySelector('.research-tools a[href="#working-manuscripts"]')?.addEventListener("click", function () {
+    if (this.hash === window.location.hash) updateInputField();
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes

@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Research
-description: Papers and works in progress, organized by subject and then by year.
+description: Publications, preprints and working manuscripts, organized by subject.
 nav: true
 nav_order: 2
 scholar:
@@ -11,7 +11,10 @@ scholar:
   bibliography_group_tag: h3
 ---
 
-{% include bib_search.liquid %}
+<div class="research-tools">
+  {% include bib_search.liquid %}
+  <a href="#working-manuscripts">Jump to working manuscripts</a>
+</div>
 
 {% capture research_publications %}
 
@@ -43,6 +46,12 @@ scholar:
 <section class="research-subject" aria-labelledby="applied-ai">
   <h2 id="applied-ai">AI for Science, Engineering &amp; Finance</h2>
   {% bibliography --query @*[research_area=applied-ai] %}
+</section>
+
+<section class="research-subject manuscripts" aria-labelledby="working-manuscripts">
+  <h2 id="working-manuscripts">Working manuscripts <span>(pre-arXiv)</span></h2>
+  <p>These drafts are not yet on arXiv. If you cite one, please include the version date shown below.</p>
+  {% bibliography --query @*[research_area=working-manuscripts] --group_by subject --group_order ascending --template manuscript %}
 </section>
 {% endcapture %}
 

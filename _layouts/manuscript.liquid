@@ -1,0 +1,25 @@
+---
+---
+<article class="manuscript" id="{{ entry.key }}">
+  <h4>{{ entry.title }}</h4>
+  <div class="manuscript-meta">
+    {% assign author = entry.author_array | first %}
+    <span>{{ author.first | append: ' ' | append: author.last }}</span>
+    <time datetime="{{ entry.edition }}">
+      {%- if entry.edition.size == 7 -%}
+        {{ entry.edition | append: '-01' | date: '%B %Y' }}
+      {%- else -%}
+        {{ entry.edition | date: '%-d %b %Y' }}
+      {%- endif -%}
+    </time>
+    <span>{{ entry.pagetotal }} pages</span>
+  </div>
+  <a class="manuscript-pdf" href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" aria-label="PDF: {{ entry.title | strip_html | escape }}"
+    >PDF</a
+  >
+  <details>
+    <summary>Abstract</summary>
+    <p>{{ entry.abstract }}</p>
+    <p><strong>Topics:</strong> {{ entry.keywords | escape }}</p>
+  </details>
+</article>

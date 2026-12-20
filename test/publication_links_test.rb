@@ -15,10 +15,27 @@ class PublicationLinksTest < Minitest::Test
     {
       'jiang2025financialsentimentanalysisusing' => '2306.02136',
       'zeng2025tamingsqlcomplexityllmbased' => '2506.09359',
+      'Zeng2026affinerh' => '2611.09978',
+      'Zeng2026submersionnonflatness' => '2612.02522',
       'Zeng2026geometricgroupoids' => '2609.28220'
     }.each do |key, identifier|
       assert_link render_entry(key), "https://arxiv.org/abs/#{identifier}", 'arXiv'
     end
+  end
+
+  def test_working_manuscripts_have_distinct_local_pdfs_and_no_conflicting_status
+    drafts = @catalog['@*[research_area=working-manuscripts]']
+    refute_empty drafts
+    paths = drafts.map do |draft|
+      assert_nil draft[:arxiv], draft.key
+      refute_equal 'In preparation', draft[:abbr].to_s, draft.key
+      refute_empty draft[:subject].to_s, draft.key
+      refute_empty draft[:abstract].to_s, draft.key
+      path = File.expand_path("../assets/pdf/#{draft[:pdf]}", __dir__)
+      assert File.file?(path), "Missing reader PDF for #{draft.key}"
+      path
+    end
+    assert_equal paths.uniq, paths
   end
 
   def test_zerotuning_has_its_workshop_openreview_link

@@ -78,12 +78,15 @@ const highlightSearchTerm = ({ search, selector, customHighlightName = "search" 
   return nonMatchingElements; // modified: return `nonMatchingElements`
 };
 
+// Match typed hyphens to typeset en dashes without shifting highlight offsets.
+const normalizeSearchText = (text) => text.toLowerCase().replace(/\u2013/g, "-");
+
 const getTextNodesInElementContainingText = (element, text) => {
   const nodes = [];
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.textContent && node.textContent.toLowerCase().includes(text)) {
+    if (node.textContent && normalizeSearchText(node.textContent).includes(text)) {
       nodes.push(node);
     }
   }
@@ -93,7 +96,7 @@ const getTextNodesInElementContainingText = (element, text) => {
 // Fix: We changed this function to work on the node directly, rather than on its parent element.
 const getRangesForSearchTermInNode = (node, search) => {
   const ranges = [];
-  const text = (node.textContent ? node.textContent.toLowerCase() : "") || "";
+  const text = normalizeSearchText(node.textContent);
 
   let start = 0;
   let index;
@@ -107,4 +110,4 @@ const getRangesForSearchTermInNode = (node, search) => {
   return ranges;
 };
 
-export { highlightSearchTerm };
+export { highlightSearchTerm, normalizeSearchText };
