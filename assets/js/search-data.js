@@ -79,7 +79,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-from-terminal-to-powerpoint-with-m365-copilot-api",
+            },{id: "post-following-the-flattest-plane-on-s-s",
+        
+          title: "Following the flattest plane on S² × S²",
+        
+        description: "How a rotation along a flat torus helps track the plane of least sectional curvature as the metric changes.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/rotation-commutator/";
+          
+        },
+      },{id: "post-from-terminal-to-powerpoint-with-m365-copilot-api",
         
           title: "From terminal to PowerPoint with m365-copilot-api",
         
@@ -496,6 +507,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-launched-m365-copilot-api-a-command-line-client-for-microsoft-365-copilot-that-can-review-code-and-create-office-files-see-how-a-prompt-becomes-a-powerpoint-slide",
           title: 'Launched m365-copilot-api, a command-line client for Microsoft 365 Copilot that can review code...',
+          description: "",
+          section: "News",},{id: "news-my-new-preprint-on-hexagon-proposes-a-metric-of-positive-sectional-curvature-on-s-s-how-the-rotation-commutator-works",
+          title: 'My new preprint on Hexagon proposes a metric of positive sectional curvature on...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
