@@ -24,12 +24,17 @@ class PublicationLinksTest < Minitest::Test
     end
   end
 
-  def test_hexagon_preprint_uses_the_versioned_record_and_pdf
-    links = render_entry('Zeng2026rotationcommutator')
-    assert_link links, 'https://hexagonmath.org/2612.04966v1', 'Hexagon'
-    assert_link links, 'https://hexagonmath.org/pdf/2612.04966v1', 'PDF'
-    assert_link links, '/blog/2026/rotation-commutator/', 'Blog'
-    assert_empty links.css('a[href*="arxiv.org"]')
+  def test_hexagon_preprints_use_the_versioned_record_and_pdf
+    [
+      ['Zeng2026rotationcommutator', '2612.04966v1', 'rotation-commutator'],
+      ['Zeng2026cohesivektheory', '2612.05325v1', 'cohesive-k-theory']
+    ].each do |key, identifier, slug|
+      links = render_entry(key)
+      assert_link links, "https://hexagonmath.org/#{identifier}", 'Hexagon'
+      assert_link links, "https://hexagonmath.org/pdf/#{identifier}", 'PDF'
+      assert_link links, "/blog/2026/#{slug}/", 'Blog'
+      assert_empty links.css('a[href*="arxiv.org"]')
+    end
   end
 
   def test_submitted_manuscript_keeps_its_pdf_without_an_arxiv_identifier
