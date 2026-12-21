@@ -79,7 +79,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-following-the-flattest-plane-on-s-s",
+            },{id: "post-two-flat-connections-on-the-same-line",
+        
+          title: "Two flat connections on the same line",
+        
+        description: "A three-dimensional algebra has the cohomology of a point. Why do its cohesive modules give two independent K-classes?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/cohesive-k-theory/";
+          
+        },
+      },{id: "post-following-the-flattest-plane-on-s-s",
         
           title: "Following the flattest plane on S² × S²",
         
@@ -510,6 +521,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-my-new-preprint-on-hexagon-proposes-a-metric-of-positive-sectional-curvature-on-s-s-how-the-rotation-commutator-works",
           title: 'My new preprint on Hexagon proposes a metric of positive sectional curvature on...',
+          description: "",
+          section: "News",},{id: "news-my-new-preprint-topological-k-theory-of-cohesive-modules-is-on-hexagon-how-can-two-flat-connections-on-the-same-line-give-different-k-classes",
+          title: 'My new preprint, Topological K-theory of cohesive modules, is on Hexagon. How can...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
