@@ -27,7 +27,10 @@ class PublicationLinksTest < Minitest::Test
   def test_hexagon_preprints_use_the_versioned_record_and_pdf
     [
       ['Zeng2026rotationcommutator', '2612.04966v1', 'rotation-commutator'],
-      ['Zeng2026cohesivektheory', '2612.05325v1', 'cohesive-k-theory']
+      ['Zeng2026cohesivektheory', '2612.05325v1', 'cohesive-k-theory'],
+      ['Zeng2026homotopydescent', '2612.05664v1', 'homotopy-descent'],
+      ['Zeng2026smoothsumsofsquares', '2612.05692v1', 'smooth-sums-of-squares'],
+      ['Zeng2026intervalflatness', '2612.05748v1', 'interval-flatness']
     ].each do |key, identifier, slug|
       links = render_entry(key)
       assert_link links, "https://hexagonmath.org/#{identifier}", 'Hexagon'

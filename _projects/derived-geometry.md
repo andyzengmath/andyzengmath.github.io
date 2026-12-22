@@ -60,10 +60,26 @@ A two-generated ideal detects nonflatness for the coordinate projection from thr
 
 ---
 
-### Smooth Sums of Squares and Rank-One Matrix Curves
+### Ordinary flatness of smooth interval projections
 
-**In Preparation**
+**Hexagon 2026**
 
 _Andy Zeng_
 
-Smooth sum-of-squares factorizations and rank-one matrix curves, including obstructions to smooth factorization.
+Projection onto an interval gives a flat extension of smooth function rings. One finite list of relations on the interval suffices for a whole smooth family of relations on the product.
+
+<a href="https://hexagonmath.org/2612.05748v1" class="btn btn-sm btn-outline-primary">Hexagon</a>
+<a href="{% post_url 2026-12-22-interval-flatness %}" class="btn btn-sm btn-outline-secondary">Blog post</a>
+
+---
+
+### Smooth sums of squares and rank-one matrix curves
+
+**Hexagon 2026**
+
+_Andy Zeng_
+
+Every nonnegative smooth function on an open real interval is a sum of four smooth squares. The paper also gives a local factorization of rank-one matrix curves near a flat zero.
+
+<a href="https://hexagonmath.org/2612.05692v1" class="btn btn-sm btn-outline-primary">Hexagon</a>
+<a href="{% post_url 2026-12-22-smooth-sums-of-squares %}" class="btn btn-sm btn-outline-secondary">Blog post</a>
