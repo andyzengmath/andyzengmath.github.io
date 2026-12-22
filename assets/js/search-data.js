@@ -79,7 +79,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-two-functions-on-the-plane-and-a-hundred-relations",
+            },{id: "post-what-can-the-baum-connes-map-miss",
+        
+          title: "What can the Baum–Connes map miss?",
+        
+        description: "Every entry of an averaging matrix tends to zero as the matrix grows. Its rank stays one. Three preprints explore what this distinction means for index theory.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/baum-connes-assembly/";
+          
+        },
+      },{id: "post-two-functions-on-the-plane-and-a-hundred-relations",
         
           title: "Two functions on the plane and a hundred relations",
         
