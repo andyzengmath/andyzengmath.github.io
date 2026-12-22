@@ -190,6 +190,9 @@
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
+    {% if entry.lean_result %}
+      <div class="periodical">{{ entry.lean_result | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+    {% endif %}
 
     {% if entry.keywords %}
       <div class="publication-topics" role="list" aria-label="Research topics">

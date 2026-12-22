@@ -314,6 +314,7 @@ filtered_bibtex_keywords:
     html,
     inspirehep_id,
     journal_url,
+    lean_result,
     openreview,
     pdf,
     poster,
