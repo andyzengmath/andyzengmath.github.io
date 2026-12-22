@@ -30,7 +30,10 @@ class PublicationLinksTest < Minitest::Test
       ['Zeng2026cohesivektheory', '2612.05325v1', 'cohesive-k-theory'],
       ['Zeng2026homotopydescent', '2612.05664v1', 'homotopy-descent'],
       ['Zeng2026smoothsumsofsquares', '2612.05692v1', 'smooth-sums-of-squares'],
-      ['Zeng2026intervalflatness', '2612.05748v1', 'interval-flatness']
+      ['Zeng2026intervalflatness', '2612.05748v1', 'interval-flatness'],
+      ['Zeng2026simultaneoustraces', '2612.05917v1', 'baum-connes-assembly'],
+      ['Zeng2026freeactions', '2612.05919v1', 'baum-connes-assembly'],
+      ['Zeng2026compactsubgroups', '2612.05918v1', 'baum-connes-assembly']
     ].each do |key, identifier, slug|
       links = render_entry(key)
       assert_link links, "https://hexagonmath.org/#{identifier}", 'Hexagon'
