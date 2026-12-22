@@ -1,19 +1,10 @@
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+  // Keep at most one detail panel open per paper.
+  $(".publications .links button[aria-controls]").on("click", function () {
+    const panel = document.getElementById(this.getAttribute("aria-controls"));
+    $(this).siblings("button").attr("aria-expanded", "false");
+    $(panel).siblings(".hidden.open").removeClass("open");
+    this.setAttribute("aria-expanded", panel.classList.toggle("open"));
   });
   $("a").removeClass("waves-effect waves-light");
 
