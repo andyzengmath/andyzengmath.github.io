@@ -109,4 +109,12 @@ A finite expression for $b$ as a germ would hold on some product $V\times(-\vare
 
 The same argument works if I shrink only the base and keep the whole real fiber. Then every sample is available from the start. [Proof of Theorem 1, pages 5–6](https://arxiv.org/pdf/2612.35466#page=5)
 
-I used AI tools to explore proofs, check references and edit the paper. [Acknowledgments, page 6](https://arxiv.org/pdf/2612.35466#page=6)
+## What Lean verified
+
+The Lean proof builds one smooth row with layers of every depth. Suppose I choose 99 candidate generators and a product neighborhood of the origin where I claim they work. Inside its fiber interval I can still pick a hundred values of $y$ for which even the second coordinates of the sampled relations require a hundred generators. The same argument works for every $N$ by taking $N+1$ samples. [The lower bound](https://github.com/andyzengmath/math-research-lean-formalization/blob/908426c454776a84e739c406147c2bc1ac84a5e4/submersion/Submersion/Planar/Frames.lean#L130) · [Choosing the samples](https://github.com/andyzengmath/math-research-lean-formalization/blob/908426c454776a84e739c406147c2bc1ac84a5e4/submersion/Submersion/Planar/Frames.lean#L187)
+
+Lean checks the step from samples to tensors in both directions. The class $\tau$ vanishes exactly when $b$ has a finite expression in base relations. This gives a nonzero class killed by multiplication for global functions, for germs at the origin and for germs along the whole real fiber. The principal ideal test shows why two generators are necessary in the global case. [Tensor criterion](https://github.com/andyzengmath/math-research-lean-formalization/blob/908426c454776a84e739c406147c2bc1ac84a5e4/submersion/Submersion/Relations.lean#L83) · [All three pullbacks](https://github.com/andyzengmath/math-research-lean-formalization/blob/908426c454776a84e739c406147c2bc1ac84a5e4/submersion/Submersion/Planar.lean#L81) · [Principal ideals](https://github.com/andyzengmath/math-research-lean-formalization/blob/908426c454776a84e739c406147c2bc1ac84a5e4/submersion/Submersion/Division/Projection.lean#L71)
+
+All 419 modules in the four-paper library built with Lean 4.37.1. Kernel replay checked 6,126 distinct declarations, including every theorem. [Lean sources and verification details](https://github.com/andyzengmath/math-research-lean-formalization/tree/main/submersion)
+
+I used AI tools to explore proofs, check references and edit the paper. OpenAI Codex wrote the Lean formalization. [Acknowledgments, page 6](https://arxiv.org/pdf/2612.35466#page=6)
