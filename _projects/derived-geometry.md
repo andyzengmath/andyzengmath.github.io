@@ -48,15 +48,16 @@ For a smooth submersion with nonempty source, target dimension at least three an
 
 ---
 
-### Nonflatness of the Planar Coordinate Projection
+### Nonflatness of the planar coordinate projection
 
-**Submitted to arXiv**
+**arXiv 2026**
 
 _Andy Zeng_
 
-A two-generated ideal detects nonflatness for the coordinate projection from three-dimensional space onto the plane.
+Projection from three-dimensional space onto the plane induces a nonflat map of smooth function rings. A two-generated ideal detects the failure globally and on germs at the origin.
 
-<a href="{% link assets/pdf/manuscripts/planar-projection.pdf %}" class="btn btn-sm btn-outline-primary">PDF</a>
+<a href="https://arxiv.org/abs/2612.35466" class="btn btn-sm btn-outline-primary">arXiv</a>
+<a href="{% post_url 2026-12-22-planar-projection %}" class="btn btn-sm btn-outline-secondary">Blog post</a>
 
 ---
 

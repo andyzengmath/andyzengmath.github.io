@@ -40,13 +40,13 @@ class PublicationLinksTest < Minitest::Test
     end
   end
 
-  def test_submitted_manuscript_keeps_its_pdf_without_an_arxiv_identifier
-    layout = File.read(File.expand_path('../_layouts/manuscript.liquid', __dir__))
-    fields = @catalog['Zeng2026planarprojection'].fields.transform_keys(&:to_s).transform_values(&:to_s)
-    html = Nokogiri::HTML.fragment(Liquid::Template.parse(layout).render!('entry' => fields))
-    assert_includes html.text, 'Submitted to arXiv'
-    assert_link html, '/assets/pdf/manuscripts/planar-projection.pdf', 'PDF'
-    assert_empty html.css('a[href*="arxiv.org"]')
+  def test_planar_projection_preprint_has_arxiv_pdf_and_blog_links
+    key = 'Zeng2026planarprojection'
+    links = render_entry(key)
+    assert_equal 'higher-geometry', @catalog[key][:research_area].to_s
+    assert_link links, 'https://arxiv.org/abs/2612.35466', 'arXiv'
+    assert_link links, 'https://arxiv.org/pdf/2612.35466', 'PDF'
+    assert_link links, '/blog/2026/planar-projection/', 'Blog'
   end
 
   def test_working_manuscripts_have_distinct_local_pdfs_and_no_conflicting_status
