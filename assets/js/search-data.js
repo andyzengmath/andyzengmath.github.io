@@ -79,7 +79,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-one-finite-list-of-relations-for-every-parameter",
+            },{id: "post-two-functions-on-the-plane-and-a-hundred-relations",
+        
+          title: "Two functions on the plane and a hundred relations",
+        
+        description: "How a family of smooth solutions to one equation detects nonflatness of the projection from three-dimensional space onto the plane.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/planar-projection/";
+          
+        },
+      },{id: "post-one-finite-list-of-relations-for-every-parameter",
         
           title: "One finite list of relations for every parameter",
         
