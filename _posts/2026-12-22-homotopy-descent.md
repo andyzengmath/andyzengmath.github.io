@@ -86,4 +86,20 @@ Now start with inverse homotopy classes of maps between $P_j$ and $R_j$. Surject
 
 This gives the final descent step once the cohesive model and the completed equivalence are in hand. The threshold for $j$ depends only on the coefficient data, so we can choose the level before choosing the model. [Descent, page 10](https://hexagonmath.org/pdf/2612.05664v1#page=10) · [Application, page 12](https://hexagonmath.org/pdf/2612.05664v1#page=12)
 
-I used AI tools in developing the proofs and writing the paper. OpenAI Codex checked references and revised the exposition. During the review coordinated by Xean through Microsoft 365 Copilot, a separate proof reconstruction brought out a missing example. Example 3.2 now gives a transition map with a nonzero kernel. Human review covers part of the argument. [Provenance for hexagon:2612.05664v1](https://hexagonmath.org/2612.05664v1#files)
+## What Lean verified
+
+Write $\pi_j$ for extension of scalars. Under Assumption 2.1, Lean 4 verifies Theorem 2.3 for every $j\geq b+N$. Starting with the two smooth modules, the proof constructs a continuous chain homotopy inverse $F$ and both homotopies. On the full completed Hom complex with differential $D_j$, the homotopy $H_j$ satisfies
+
+$$
+u-\pi_j F(u)=D_j H_j(u)+H_j(D_j u).
+$$
+
+If $u$ is closed, $\pi_j F(u)$ represents the same class as $u$. Now take $u$ to be the identity block in the circle example. A map of degree $-1$ must vanish on the degree-zero generators because $A_j^{-1}=0$. So $H_j(u)=0$ and the entire error comes from $H_j(D_j u)$. [The two homotopy identities](https://github.com/andyzengmath/math-research-lean-formalization/blob/1fb3ae96308465f88fb4db8def95379d0a244e3a/hom-descent-paper/HomDescent/Basic.lean#L35) · [Hom comparison](https://github.com/andyzengmath/math-research-lean-formalization/blob/1fb3ae96308465f88fb4db8def95379d0a244e3a/hom-descent-paper/HomDescent/CornerDescent.lean#L89)
+
+Lean checks the distance bound using weighted Fourier sequences. Write $\iota$ for the inclusion of level $j+1$ into level $j$. For every bounded linear map $S$ in the opposite direction, Lean proves $\lVert 1-\iota S\rVert\geq 1$. I use the classical Fourier description of $H^j(S^1)$ to interpret this estimate on the circle. [Fourier estimate](https://github.com/andyzengmath/math-research-lean-formalization/blob/1fb3ae96308465f88fb4db8def95379d0a244e3a/hom-descent-paper/HomDescent/Examples.lean#L543)
+
+Suppose $f_j\colon P_j\to R_j$ and $g_j\colon R_j\to P_j$ are homotopy inverses. Lean verifies Corollary 2.4 by constructing homotopy inverses $f$ and $g$ over $A$ with $\pi_j f\simeq f_j$ and $\pi_j g\simeq g_j$. This includes the case of a graded-free module $P$ with Banach fibers and a cohesive module $R$. [Cohesive summands](https://github.com/andyzengmath/math-research-lean-formalization/blob/1fb3ae96308465f88fb4db8def95379d0a244e3a/hom-descent-paper/HomDescent/Cohesive.lean#L111) · [Same-level descent](https://github.com/andyzengmath/math-research-lean-formalization/blob/1fb3ae96308465f88fb4db8def95379d0a244e3a/hom-descent-paper/HomDescent/CornerDescent.lean#L96)
+
+All 115 modules built with Lean 4.37.1. Kernel replay checked 5,505 safe declarations, including private proofs. The axiom audit covered 5,347 exported declarations and found only `propext`, `Classical.choice` and `Quot.sound`. [Lean sources and verification details](https://github.com/andyzengmath/math-research-lean-formalization/tree/main/hom-descent-paper)
+
+I used AI tools in developing the proofs and writing the paper. OpenAI Codex checked references, revised the exposition and wrote the Lean formalization. During the review coordinated by Xean through Microsoft 365 Copilot, a separate proof reconstruction brought out a missing example. Example 3.2 now gives a transition map with a nonzero kernel. Human review covers part of the argument. [Provenance for hexagon:2612.05664v1](https://hexagonmath.org/2612.05664v1#files)
