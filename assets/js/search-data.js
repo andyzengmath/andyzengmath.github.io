@@ -79,7 +79,40 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-two-flat-connections-on-the-same-line",
+            },{id: "post-one-finite-list-of-relations-for-every-parameter",
+        
+          title: "One finite list of relations for every parameter",
+        
+        description: "A two-term equation illustrates why the projection onto a line gives a flat extension of smooth function rings. What changes over a plane?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/interval-flatness/";
+          
+        },
+      },{id: "post-why-four-smooth-squares-suffice-on-an-interval",
+        
+          title: "Why four smooth squares suffice on an interval",
+        
+        description: "How to join two representations of a nonnegative function while keeping their squared length exact, even near zeros of infinite order.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/smooth-sums-of-squares/";
+          
+        },
+      },{id: "post-how-far-is-the-identity-from-a-smoothing-operator",
+        
+          title: "How far is the identity from a smoothing operator?",
+        
+        description: "On the circle the distance is exactly one. Why can a homotopy equivalence still descend from a single Banach completion?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/homotopy-descent/";
+          
+        },
+      },{id: "post-two-flat-connections-on-the-same-line",
         
           title: "Two flat connections on the same line",
         
