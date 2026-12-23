@@ -38,7 +38,7 @@ kinds:
     icon: notebook
     filter: false
 
-# language, stars, pushed and upstream.stars are a snapshot (2026-12-17).
+# language, stars, pushed and upstream.stars are per-repository snapshots.
 # The page refreshes them from the GitHub API when it can.
 categories:
   - title: gateways
@@ -121,6 +121,15 @@ categories:
   - title: math
     caption: AI for mathematical research, from agent skills to an infinite canvas.
     repos:
+      - name: lean-relay
+        kinds: [cli, skill]
+        label: CLI
+        description: Routes a Lean 4 goal to one of 14 specialist skills and replays the proof in the local Lean kernel.
+        language: Python
+        pushed: 2026-12-23
+        link:
+          label: Demo
+          url: https://andyzengmath.github.io/lean-relay/
       - name: deep-think
         kinds: [skill]
         label: Agent skill
