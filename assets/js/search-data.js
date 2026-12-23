@@ -79,7 +79,18 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/repositories/";
               },
-            },{id: "post-what-can-the-baum-connes-map-miss",
+            },{id: "post-lean-relay-and-the-proof-that-went-stale",
+        
+          title: "Lean Relay and the proof that went stale",
+        
+        description: "Moving a zero from one side of a sum to the other changes which proof Lean accepts. A one-line example shows why I keep the source with an agent’s answer.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/lean-relay/";
+          
+        },
+      },{id: "post-what-can-the-baum-connes-map-miss",
         
           title: "What can the Baum–Connes map miss?",
         
@@ -580,6 +591,9 @@ ninja.data = [{
           section: "News",},{id: "news-my-new-preprint-topological-k-theory-of-cohesive-modules-is-on-hexagon-how-can-two-flat-connections-on-the-same-line-give-different-k-classes",
           title: 'My new preprint, Topological K-theory of cohesive modules, is on Hexagon. How can...',
           description: "",
+          section: "News",},{id: "news-i-released-lean-relay-a-tool-for-routing-lean-4-proof-tasks-to-specialist-agents-and-checking-the-results-locally-why-does-moving-a-zero-change-the-proof",
+          title: 'I released Lean Relay, a tool for routing Lean 4 proof tasks to...',
+          description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
           description: "with background image",
@@ -640,6 +654,11 @@ ninja.data = [{
           description: "Machine learning applications in quantitative finance",
           section: "Projects",handler: () => {
               window.location.href = "/projects/financial-ai/";
+            },},{id: "projects-lean-relay",
+          title: 'Lean Relay',
+          description: "A command-line tool and agent skill for sending a Lean 4 goal to a specialist and checking the proof locally.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/lean-relay/";
             },},{id: "projects-l-infty-algebroids-and-lie-infty-groupoids",
           title: '$L_\infty$-Algebroids and Lie $\infty$-Groupoids',
           description: "Homotopy-theoretic structures in higher differential geometry",
