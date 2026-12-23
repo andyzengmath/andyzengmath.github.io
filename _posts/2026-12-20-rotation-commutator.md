@@ -13,7 +13,7 @@ Consider the function $F_r(s)=(s-r)^2$. At $r=0$ the minimum occurs at $s=0$. As
 
 For sectional curvature, both the point on the manifold and the two-dimensional plane in its tangent space can move. Hopf asked whether $S^2\times S^2$ admits a metric with positive sectional curvature on every plane at every point. Simon Brendle and Pei-Ken Hung gave an affirmative answer in [their paper](https://arxiv.org/abs/2608.19068v2).
 
-My new preprint on Hexagon proposes a different construction. I use a rotation to follow the moving plane near a flat torus. [_Positive sectional curvature on S² × S² via a rotation commutator_](https://hexagonmath.org/2612.04966v1)
+My preprint on Hexagon gives another construction. I use a rotation to follow the moving plane near a flat torus. [_Positive sectional curvature on S² × S² via a rotation commutator_](https://hexagonmath.org/2612.04966v1)
 
 ## From many flat tori to one
 
@@ -54,6 +54,24 @@ $$
 =\frac{8}{9}r^2\tau^3+O(r^2\tau^4).
 $$
 
-Here $\pi$ ranges over all tangent two-planes at all points. The factor $r^2$ in the error matters. Even as $r$ approaches zero, the error stays smaller than the leading term by a factor of order $\tau$. I would especially welcome an independent reading of the argument that makes this bound uniform. [Section 6, pages 15–17](https://hexagonmath.org/pdf/2612.04966v1#page=15)
+Here $\pi$ ranges over all tangent two-planes at all points. The factor $r^2$ in the error matters. Even as $r$ approaches zero, the error stays smaller than the leading term by a factor of order $\tau$. [Section 6, pages 15–17](https://hexagonmath.org/pdf/2612.04966v1#page=15)
 
-I directed the project and supplied the earlier notes. OpenAI Codex helped develop the construction and proofs and drafted the manuscript. Xean coordinated checks of the case $r=\tau^{15}$. Lean verified selected identities and a conditional deduction in that case. The global geometric argument and the full two-parameter estimate await independent expert review. [Provenance for hexagon:2612.04966v1](https://hexagonmath.org/2612.04966v1#files)
+## What Lean verified
+
+Let $b$ be the unit vector along the equatorial axis of rotation. At $(b,b)$ the rotation field $L$ vanishes, so the tilt $-rL$ is zero. Lean computes the sectional curvature of the plane tangent to the equatorial torus there. It is exactly $\frac{8}{9} r^2\tau^3$. [The fixed plane](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/Equator.lean#L77) · [Its curvature](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/AxisCurvature.lean#L52)
+
+That gives an upper bound for the minimum. In the opening example I could lower the value all the way to zero by moving $s$. How far can the curvature drop here if I move both the point and the plane? Write $m(\tau,r)$ for the minimum. Lean proves that it is attained and that
+
+$$
+0\leq \frac{8}{9}-\frac{m(\tau,r)}{r^2\tau^3}\leq K\tau.
+$$
+
+The same $K$ works throughout the range of Theorem I, for either sign of $r$. Once $\tau$ is small enough that $K\tau < 8/9$, every plane has positive curvature. For instance, I can set $r=\tau^5$ and choose a single positive $\tau$ before choosing any point or plane. Lean checks the curvature in the standard charts on the product of the two unit spheres. [Uniform estimate](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/ArticleTheorem.lean#L22) · [One metric for all planes](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/ArticleStandard.lean#L54)
+
+What happens at $r=0$? For small nonzero $\tau$, the zero planes form a copy of the equatorial torus in the space of all tangent two-planes. Moving along either longitude keeps the curvature zero. Lean verifies that these two directions span the kernel of the Hessian and that it is positive in all six transverse directions. [Theorem II](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/ArticleFirst.lean#L66)
+
+Could a change of coordinates and scale bring the new metric arbitrarily close to the starting metric of Brendle and Hung? Write $G_t$ for the Cheeger metric at time $t$. My family starts at $\tfrac{3}{2}G_{1/2}$. Lean gives a single $C^0$ neighborhood of $\tfrac{1}{2}G_1$ that excludes every pullback and positive constant rescaling of $g_{\tau,\tau^5}$ for all sufficiently small positive $\tau$. [Brendle and Hung, §3](https://arxiv.org/html/2608.19068v2#S3) · [The comparison on the positive path](https://github.com/andyzengmath/math-research-lean-formalization/blob/74dfe6ed08944fcfc73b25f3acf00fd4ef161d3b/s2xs2-positive-curvature/Hopf/ArticleWitness.lean#L57)
+
+The 24 audits cover 2,372 named declarations. Six proof checkers accepted the same export of these declarations and their dependencies. [Lean sources and verification details](https://github.com/andyzengmath/math-research-lean-formalization/tree/main/s2xs2-positive-curvature)
+
+I directed the project and supplied the earlier notes. OpenAI Codex helped develop the construction and proofs, drafted the manuscript and wrote the Lean formalization. Xean coordinated checks of the case $r=\tau^{15}$. Microsoft 365 Copilot assisted with reviews of the geometric calculations. The full formalization came after the initial Lean checks described in the preprint. I would especially welcome an independent reading of how the uniform bound in §6 corresponds to the formal proof. [Provenance for hexagon:2612.04966v1](https://hexagonmath.org/2612.04966v1#files)
